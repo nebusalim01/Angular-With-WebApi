@@ -1,0 +1,29 @@
+<h2>
+    Edit Student Details
+</h2>
+<div>
+    <div>
+        <label>
+            Name:
+            <input type="text" [(ngModel)]="studentData.Name" placeholder="Enter Name" id="uname"
+            name="uname" required #uname="ngModel"/>
+            <span NgIf="uname.invalid" class=text-danger>
+                *
+            </span>            
+        </label>
+        <br>
+        <label>
+            Age:
+            <input type="number" [(ngModel)]="studentData.Age" placeholder="Enter Age" [min]="18" [max]="60" />
+        </label>
+        <br>
+        <label>
+            Mark:
+            <input type="number" [(ngModel)]="studentData.Mark" placeholder="Enter Mark" required />
+        </label>
+        <br>
+        <br>
+    </div>
+    <button (click)="updateStudentData()">Update</button>
+    <button routerLink="/displaydb/">Goto Home</button>
+</div>
